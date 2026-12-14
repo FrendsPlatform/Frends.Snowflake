@@ -13,7 +13,7 @@ public class FunctionalTests : TestBase
     {
         var input = new Input
         {
-            Query = "INSERT INTO TaskTestTable (NAME, AGE) VALUES (:NAME, :AGE)",
+            Query = $"INSERT INTO {TableName} (NAME, AGE) VALUES (:NAME, :AGE)",
             JsonData = """
                        [
                          {
@@ -40,7 +40,7 @@ public class FunctionalTests : TestBase
     {
         var input = new Input
         {
-            Query = "INSERT INTO TaskTestTable (NAME, AGE) VALUES (:NAME, :AGE)",
+            Query = $"INSERT INTO {TableName} (NAME, AGE) VALUES (:NAME, :AGE)",
             JsonData = """
                        [
                             {
@@ -77,7 +77,7 @@ public class FunctionalTests : TestBase
     {
         var input = new Input
         {
-            Query = "INSERT INTO TaskTestTable (NAME, AGE) VALUES (:NAME, :AGE)",
+            Query = $"INSERT INTO {TableName} (NAME, AGE) VALUES (:NAME, :AGE)",
             JsonData = """
                        [
                             {
@@ -113,7 +113,7 @@ public class FunctionalTests : TestBase
     {
         var input = new Input
         {
-            Query = "INSERT INTO TaskTestTable (NAME, AGE) VALUES (:NAME, :AGE)",
+            Query = $"INSERT INTO {TableName} (NAME, AGE) VALUES (:NAME, :AGE)",
             JsonData = """
                        [
                          {
@@ -165,7 +165,7 @@ public class FunctionalTests : TestBase
     {
         var input = new Input
         {
-            Query = "INSERT INTO TaskTestTable (NAME, AGE) VALUES (:col1, :col2)",
+            Query = $"INSERT INTO {TableName} (NAME, AGE) VALUES (:col1, :col2)",
             JsonData = """
                        [
                          {
@@ -193,7 +193,7 @@ public class FunctionalTests : TestBase
     {
         var input = new Input
         {
-            Query = "INSERT INTO TaskTestTable (NAME, AGE, DOUBLEVAL) VALUES (:NAME, :AGE, :DOUBLEVAL)",
+            Query = $"INSERT INTO {TableName} (NAME, AGE, DOUBLEVAL) VALUES (:NAME, :AGE, :DOUBLEVAL)",
             JsonData = """
                        [
                             {
@@ -210,8 +210,8 @@ public class FunctionalTests : TestBase
 
         var result =
             await Snowflake.BatchOperation(input, DefaultConnection(), DefaultOptions(), CancellationToken.None);
-        var monData = await ExecuteReader("SELECT AGE FROM TaskTestTable WHERE NAME = 'Mon';");
-        var matData = await ExecuteReader("SELECT DOUBLEVAL FROM TaskTestTable WHERE NAME = 'Mat';");
+        var monData = await ExecuteReader($"SELECT AGE FROM {TableName} WHERE NAME = 'Mon';");
+        var matData = await ExecuteReader($"SELECT DOUBLEVAL FROM {TableName} WHERE NAME = 'Mat';");
 
         Assert.That(result.Success, Is.True);
         Assert.That(result.AffectedRows, Is.EqualTo(2));
