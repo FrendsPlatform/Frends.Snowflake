@@ -11,7 +11,7 @@ namespace Frends.Snowflake.BatchOperation.Tests;
 
 public abstract class TestBase
 {
-    protected const string TableName = "BatchOperationTestTable";
+    protected static readonly string TableName = $"BatchOperationTestTable_{Guid.NewGuid():N}";
 
     protected TestBase()
     {
