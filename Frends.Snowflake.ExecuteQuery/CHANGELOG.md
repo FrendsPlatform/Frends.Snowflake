@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.1.0] - 2026-12-14
+### Changed
+- Added support for .NET 10.
+- Update dependencies versions to the latest versions to avoid security vulnerabilities.
+
 ## [3.0.0] - 2026-11-12
 ### Changed
 - Added structured error details and configurable error handling while retaining the existing error option for compatibility.
