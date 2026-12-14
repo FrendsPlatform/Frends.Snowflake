@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0] - 2026-12-14
+
+### Changed
+
+- Added support for .NET 10.
+- Update dependencies versions to the latest versions to avoid security vulnerabilities.
+
 ## [1.2.0] - 2026-10-08
 
 ### Fixed
