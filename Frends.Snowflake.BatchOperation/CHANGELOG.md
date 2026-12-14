@@ -5,7 +5,7 @@
 ### Changed
 
 - Added support for .NET 10.
-- Update dependencies versions to the latest versions to avoid security vulnerabilities.
+- Update dependencies versions to the latest versions supporting .net8 and .net10 to avoid security vulnerabilities.
 
 ## [1.2.0] - 2026-10-08
 
