@@ -1,24 +1,34 @@
-name: ExecuteQuery_build_test
+name: ExecuteQuery test publish
+permissions:
+  contents: read
 
 on:
   push:
-    branches-ignore: 
+    branches-ignore:
       - main
     paths:
       - 'Frends.Snowflake.ExecuteQuery/**'
+      - '.github/workflows/ExecuteQuery*.yml'
   workflow_dispatch:
 
 jobs:
-  build:
-    uses: FrendsPlatform/FrendsTasks/.github/workflows/build_test.yml@main
+  work_push:
+    uses: FrendsPlatform/FrendsTasks/.github/workflows/official_task_pipeline.yml@main
     with:
+      workflow_mode: work
+      os: all
+      dotnet_version: |
+        8.0.x
+        10.0.x
       workdir: Frends.Snowflake.ExecuteQuery
       env_var_name_1: Snowflake_ConnectionString
       env_var_name_2: Snowflake_PrivateKeyB64
       env_var_name_3: Snowflake_PrivateKeyPassphrase
     secrets:
       badge_service_api_key: ${{ secrets.BADGE_SERVICE_API_KEY }}
-      test_feed_api_key: ${{ secrets.TASKS_TEST_FEED_API_KEY }}
+      target_feed_api_key: ${{ secrets.TASKS_TEST_FEED_API_KEY }}
+      source_feed_api_key: ${{ secrets.BUILD_TIME_NUGET_FEED_API_KEY }}
+      source_feed_url: ${{ secrets.BUILD_TIME_NUGET_FEED_URL }}
       env_var_value_1: ${{ secrets.SNOWFLAKE_CONNECTIONSTRING }}
       env_var_value_2: ${{ secrets.SNOWFLAKE_PRIVATE_KEY_B64 }}
       env_var_value_3: ${{ secrets.SNOWFLAKE_PRIVATEKEYPASSPHRASE }}

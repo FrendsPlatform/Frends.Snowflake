@@ -2,7 +2,7 @@
 
 Task to run a batch operation in Snowflake
 
-[![BatchOperation_build](https://github.com/FrendsPlatform/Frends.Snowflake/actions/workflows/BatchOperation_test_on_main.yml/badge.svg)](https://github.com/FrendsPlatform/Frends.Snowflake/actions/workflows/BatchOperation_test_on_main.yml)
+[![BatchOperation_build](https://github.com/FrendsPlatform/Frends.Snowflake/actions/workflows/BatchOperation_main_release.yml/badge.svg)](https://github.com/FrendsPlatform/Frends.Snowflake/actions/workflows/BatchOperation_main_release.yml)
 ![Coverage](https://app-github-custom-badges.azurewebsites.net/Badge?key=FrendsPlatform/Frends.Snowflake/Frends.Snowflake.BatchOperation|main)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
