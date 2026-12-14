@@ -3,7 +3,7 @@
 ## [3.1.0] - 2026-12-14
 ### Changed
 - Added support for .NET 10.
-- Update dependencies versions to the latest versions to avoid security vulnerabilities.
+- Update dependencies versions to the latest versions supporting .net8 and .net10 to avoid security vulnerabilities.
 
 ## [3.0.0] - 2026-11-12
 ### Changed
