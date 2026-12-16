@@ -25,9 +25,9 @@ namespace Frends.Snowflake.ExecuteQuery.Tests;
 public class UnitTests
 {
     private static readonly bool EnvLoaded = LoadEnv();
-    private static readonly string? ConnectionString = GetEnv("Snowflake_ConnectionString");
+    private static readonly string? ConnectionString = GetEnv("SNOWFLAKE_CONNECTIONSTRING");
     private static readonly string? PrivateKeyFilePath = InitPrivateKeyFile();
-    private static readonly string? PrivateKeyPassphrase = GetEnv("Snowflake_PrivateKeyPassphrase");
+    private static readonly string? PrivateKeyPassphrase = GetEnv("SNOWFLAKE_PRIVATEKEYPASSPHRASE");
     private static readonly List<string> Names = new() { "John", "Jane", "Tom", "Alice", "Bob", "Charlie", "David", "Eve", "Mallory", "Oscar" };
     private static readonly Random Random = new();
     private static readonly int Age = Random.Next(1, 101);
@@ -502,7 +502,7 @@ public class UnitTests
 
     private static string? InitPrivateKeyFile()
     {
-        var privateKeyB64 = GetEnv("Snowflake_PrivateKeyB64");
+        var privateKeyB64 = GetEnv("SNOWFLAKE_PRIVATE_KEY_B64");
         if (string.IsNullOrWhiteSpace(privateKeyB64))
             return null;
 

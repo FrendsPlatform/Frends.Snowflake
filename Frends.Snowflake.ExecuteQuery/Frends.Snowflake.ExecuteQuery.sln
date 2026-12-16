@@ -9,9 +9,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		CHANGELOG.md = CHANGELOG.md
 		README.md = README.md
-		..\.github\workflows\ExecuteQuery_main_release.yml = ..\.github\workflows\ExecuteQuery_main_release.yml
-		..\.github\workflows\ExecuteQuery_quick_release.yml = ..\.github\workflows\ExecuteQuery_quick_release.yml
-		..\.github\workflows\ExecuteQuery_test_publish.yml = ..\.github\workflows\ExecuteQuery_test_publish.yml
+		..\.github\workflows\ExecuteQuery.yml = ..\.github\workflows\ExecuteQuery.yml
 	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Frends.Snowflake.ExecuteQuery.Tests", "Frends.Snowflake.ExecuteQuery.Test\Frends.Snowflake.ExecuteQuery.Tests.csproj", "{C2A1E867-FC58-4432-A4B7-5E1FC451C9EB}"

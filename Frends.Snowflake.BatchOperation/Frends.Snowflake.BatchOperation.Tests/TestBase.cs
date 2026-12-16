@@ -16,8 +16,8 @@ public abstract class TestBase
     protected TestBase()
     {
         DotEnv.Load();
-        ConnectionString = Environment.GetEnvironmentVariable("CONNECTION_STRING");
-        PrivateKeyPassphrase = Environment.GetEnvironmentVariable("PRIVATE_KEY_PASSPHRASE");
+        ConnectionString = Environment.GetEnvironmentVariable("SNOWFLAKE_CONNECTIONSTRING");
+        PrivateKeyPassphrase = Environment.GetEnvironmentVariable("SNOWFLAKE_PRIVATEKEYPASSPHRASE");
         PrivateKeyFilePath = InitPrivateKeyFile();
     }
 
@@ -116,7 +116,7 @@ public abstract class TestBase
 
     private static string InitPrivateKeyFile()
     {
-        var privateKeyB64 = Environment.GetEnvironmentVariable("PRIVATE_KEY_BASE64");
+        var privateKeyB64 = Environment.GetEnvironmentVariable("SNOWFLAKE_PRIVATE_KEY_B64");
 
         if (string.IsNullOrWhiteSpace(privateKeyB64))
             throw new Exception("Private key not found in environment variables.");
