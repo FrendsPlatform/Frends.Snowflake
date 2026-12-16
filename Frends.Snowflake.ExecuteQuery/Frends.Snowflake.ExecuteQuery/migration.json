@@ -1,0 +1,18 @@
+[
+  {
+    "Task": "Frends.Snowflae.ExecuteQuery",
+    "Migrations": [
+      {
+        "Version": "4.0.0",
+        "Description": "Set new option to maintain backward compatibility with previous versions.",
+        "Migration": [
+          {
+            "Type": "Set",
+            "Target": "Connection.CertRevocationCheckMode",
+            "Value": "Native"
+          }
+        ]
+      }
+    ]
+  }
+]

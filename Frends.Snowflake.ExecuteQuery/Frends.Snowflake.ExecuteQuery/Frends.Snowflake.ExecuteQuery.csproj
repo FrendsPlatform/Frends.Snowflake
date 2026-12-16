@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
-        <Version>3.1.0</Version>
+        <Version>4.0.0</Version>
         <Authors>Frends</Authors>
         <Copyright>Frends</Copyright>
         <Company>Frends</Company>
@@ -30,6 +30,11 @@
     </ItemGroup>
 
     <ItemGroup>
+        <InternalsVisibleTo Include="Frends.Snowflake.ExecuteQuery.Tests"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Include="migration.json" PackagePath="/" Pack="true"/>
         <Content Include="../CHANGELOG.md" PackagePath="/" Pack="true"/>
         <Content Include="FrendsTaskMetadata.json"
                  Pack="true"

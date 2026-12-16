@@ -34,4 +34,12 @@ public class Connection
     [DisplayFormat(DataFormatString = "Text")]
     [PasswordPropertyText]
     public string PrivateKeyPassphrase { get; set; }
+
+    /// <summary>
+    /// TLS certificate revocation check mode.
+    /// Ignored if the ConnectionString already contains certRevocationCheckMode.
+    /// </summary>
+    /// <example>Disabled</example>
+    [DefaultValue(CertRevocationCheckModes.Disabled)]
+    public CertRevocationCheckModes CertRevocationCheckMode { get; set; } = CertRevocationCheckModes.Disabled;
 }

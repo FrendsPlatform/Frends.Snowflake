@@ -57,6 +57,10 @@ internal static class SnowflakeHandler
                 connStringBuilder.Add("private_key_pwd", connection.PrivateKeyPassphrase);
             }
 
+            // An explicit value in the connection string always wins.
+            if (!connStringBuilder.ContainsKey("certRevocationCheckMode"))
+                connStringBuilder["certRevocationCheckMode"] = connection.CertRevocationCheckMode.ToString().ToLowerInvariant();
+
             return connStringBuilder.ConnectionString;
         }
         catch (Exception e)

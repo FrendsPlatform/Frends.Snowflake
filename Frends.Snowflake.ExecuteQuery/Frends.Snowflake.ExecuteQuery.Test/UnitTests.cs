@@ -95,6 +95,21 @@ public class UnitTests
     }
 
     [TestMethod]
+    [DataRow(CertRevocationCheckModes.Native)]
+    [DataRow(CertRevocationCheckModes.Enabled)]
+    [DataRow(CertRevocationCheckModes.Advisory)]
+    [DataRow(CertRevocationCheckModes.Disabled)]
+    public void Connect_WithEachCertRevocationCheckMode(CertRevocationCheckModes mode)
+    {
+        // Requires CRL endpoints reachable on port 80 for the modes that check revocation.
+        connection.CertRevocationCheckMode = mode;
+        input.CommandText = "select 1";
+        input.CommandType = CommandTypes.ExecuteScalar;
+        var result = Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
+        Assert.IsTrue(result.Success);
+    }
+
+    [TestMethod]
     public void InvalidCommandType_Fails()
     {
         input.CommandText = @$"insert into TaskTestTable values ('{Names[Random.Next(Names.Count)]}', 10);";

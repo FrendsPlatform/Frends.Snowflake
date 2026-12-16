@@ -34,6 +34,10 @@
     </ItemGroup>
 
     <ItemGroup>
+        <InternalsVisibleTo Include="Frends.Snowflake.BatchOperation.Tests"/>
+    </ItemGroup>
+
+    <ItemGroup>
         <Content Include="migration.json" PackagePath="/" Pack="true"/>
         <Content Include="../CHANGELOG.md" PackagePath="/" Pack="true"/>
         <Content Include="FrendsTaskMetadata.json"
