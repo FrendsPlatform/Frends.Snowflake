@@ -18,8 +18,13 @@ public class ConnectionTests : TestBase
         // Requires CRL endpoints reachable on port 80 for the modes that check revocation.
         var conn = DefaultConnection();
         conn.CertRevocationCheckMode = mode;
+        var input = new Input
+        {
+            Query = $"INSERT INTO {TableName} (NAME) VALUES ('connection test')",
+            JsonData = "[]",
+        };
 
-        var result = await Snowflake.BatchOperation(DefaultInput(), conn, DefaultOptions(), CancellationToken.None);
+        var result = await Snowflake.BatchOperation(input, conn, DefaultOptions(), CancellationToken.None);
         Assert.That(result.Success, Is.True);
     }
 
