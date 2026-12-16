@@ -31,7 +31,6 @@ public class UnitTests
     private static readonly string TableName = $"TaskTestTable_{Guid.NewGuid():N}";
     private static readonly List<string> Names = new() { "John", "Jane", "Tom", "Alice", "Bob", "Charlie", "David", "Eve", "Mallory", "Oscar" };
     private static readonly Random Random = new();
-    private static readonly string TableName = $"TaskTestTable_{Guid.NewGuid():N}";
     private static readonly int Age = Random.Next(1, 101);
     private static string? tempPrivateKeyFile;
     private static Input input = new();
