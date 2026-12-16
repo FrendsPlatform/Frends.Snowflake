@@ -28,6 +28,7 @@ public class UnitTests
     private static readonly string? ConnectionString = GetEnv("SNOWFLAKE_CONNECTIONSTRING");
     private static readonly string? PrivateKeyFilePath = InitPrivateKeyFile();
     private static readonly string? PrivateKeyPassphrase = GetEnv("SNOWFLAKE_PRIVATEKEYPASSPHRASE");
+    private static readonly string TableName = $"TaskTestTable_{Guid.NewGuid():N}";
     private static readonly List<string> Names = new() { "John", "Jane", "Tom", "Alice", "Bob", "Charlie", "David", "Eve", "Mallory", "Oscar" };
     private static readonly Random Random = new();
     private static readonly string TableName = $"TaskTestTable_{Guid.NewGuid():N}";
