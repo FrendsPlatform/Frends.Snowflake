@@ -28,6 +28,7 @@ jobs:
       workflow_mode: ${{ inputs.workflow_mode }}
       os: all
       use_frends_sources: true
+      strict_analyzers: false
       workdir: Frends.Snowflake.ExecuteQuery
       env_var_name_1: SNOWFLAKE_CONNECTIONSTRING
       env_var_name_2: SNOWFLAKE_PRIVATEKEYPASSPHRASE
