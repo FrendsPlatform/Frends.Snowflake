@@ -30,6 +30,7 @@ public class UnitTests
     private static readonly string? PrivateKeyPassphrase = GetEnv("SNOWFLAKE_PRIVATEKEYPASSPHRASE");
     private static readonly List<string> Names = new() { "John", "Jane", "Tom", "Alice", "Bob", "Charlie", "David", "Eve", "Mallory", "Oscar" };
     private static readonly Random Random = new();
+    private static readonly string TableName = $"TaskTestTable_{Guid.NewGuid():N}";
     private static readonly int Age = Random.Next(1, 101);
     private static string? tempPrivateKeyFile;
     private static Input input = new();
@@ -49,7 +50,7 @@ public class UnitTests
         conn.ConnectionString = connStringBuilder.ConnectionString;
         await conn.OpenAsync().ConfigureAwait(false);
         await using var cmd = conn.CreateCommand();
-        cmd.CommandText = "CREATE TABLE IF NOT EXISTS TaskTestTable (name VARCHAR,age NUMBER);";
+        cmd.CommandText = $"CREATE TABLE IF NOT EXISTS {TableName} (name VARCHAR,age NUMBER);";
         await cmd.ExecuteNonQueryAsync().ConfigureAwait(false);
     }
 
@@ -66,7 +67,7 @@ public class UnitTests
         conn.ConnectionString = connStringBuilder.ConnectionString;
         await conn.OpenAsync().ConfigureAwait(false);
         await using var cmd = conn.CreateCommand();
-        cmd.CommandText = "DROP TABLE IF EXISTS TaskTestTable";
+        cmd.CommandText = $"DROP TABLE IF EXISTS {TableName}";
         await cmd.ExecuteNonQueryAsync().ConfigureAwait(false);
         File.Delete(PrivateKeyFilePath!);
     }
@@ -112,7 +113,7 @@ public class UnitTests
     [TestMethod]
     public void InvalidCommandType_Fails()
     {
-        input.CommandText = @$"insert into TaskTestTable values ('{Names[Random.Next(Names.Count)]}', 10);";
+        input.CommandText = @$"insert into {TableName} values ('{Names[Random.Next(Names.Count)]}', 10);";
         input.CommandType = (CommandTypes)999;
         var ex = Assert.Throws<Exception>(() => Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None));
         Assert.IsTrue(ex.Message.Contains("Invalid Command type"));
@@ -121,7 +122,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Insert_ExecuteReader_TableExists()
     {
-        input.CommandText = @$"insert into TaskTestTable values ('{Names[Random.Next(Names.Count)]}', 10);";
+        input.CommandText = @$"insert into {TableName} values ('{Names[Random.Next(Names.Count)]}', 10);";
         input.CommandType = CommandTypes.ExecuteReader;
         var result = Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
         Assert.IsTrue(result.Success);
@@ -132,7 +133,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Insert_ExecuteNonQuery_TableExists()
     {
-        input.CommandText = @$"insert into TaskTestTable values ('{Names[Random.Next(Names.Count)]}', 20);";
+        input.CommandText = @$"insert into {TableName} values ('{Names[Random.Next(Names.Count)]}', 20);";
         input.CommandType = CommandTypes.ExecuteNonQuery;
         var result = Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
         Assert.IsTrue(result.Success);
@@ -143,7 +144,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Insert_ExecuteScalar_TableExists()
     {
-        input.CommandText = @$"insert into TaskTestTable values ('{Names[Random.Next(Names.Count)]}', 30);";
+        input.CommandText = @$"insert into {TableName} values ('{Names[Random.Next(Names.Count)]}', 30);";
         input.CommandType = CommandTypes.ExecuteScalar;
         var result = Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
         Assert.IsTrue(result.Success);
@@ -214,7 +215,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Insert_ExecuteReader_InvalidStatement_ThrowErrorOnFailure_True()
     {
-        input.CommandText = "insert into TaskTestTable values (1, 'A');";
+        input.CommandText = $"insert into {TableName} values (1, 'A');";
         input.CommandType = CommandTypes.ExecuteReader;
         Assert.ThrowsExactly<SnowflakeDbException>(() => Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None));
     }
@@ -222,7 +223,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Insert_ExecuteReader_InvalidStatement_ThrowErrorOnFailure_False()
     {
-        input.CommandText = "insert into TaskTestTable values (1, 'A');";
+        input.CommandText = $"insert into {TableName} values (1, 'A');";
         input.CommandType = CommandTypes.ExecuteReader;
         options.ThrowErrorOnFailure = false;
         var result = Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
@@ -234,7 +235,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Insert_ExecuteNonQuery_InvalidStatement_ThrowErrorOnFailure_True()
     {
-        input.CommandText = "insert into TaskTestTable values (1, 'A');";
+        input.CommandText = $"insert into {TableName} values (1, 'A');";
         input.CommandType = CommandTypes.ExecuteNonQuery;
         Assert.ThrowsExactly<SnowflakeDbException>(() => Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None));
     }
@@ -242,7 +243,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Insert_ExecuteNonQuery_InvalidStatement_ThrowErrorOnFailure_False()
     {
-        input.CommandText = "insert into TaskTestTable values (1, 'A');";
+        input.CommandText = $"insert into {TableName} values (1, 'A');";
         input.CommandType = CommandTypes.ExecuteNonQuery;
         options.ThrowErrorOnFailure = false;
         var result = Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
@@ -254,7 +255,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Insert_ExecuteScalar_InvalidStatement_ThrowErrorOnFailure_True()
     {
-        input.CommandText = "insert into TaskTestTable values (1, 'A');";
+        input.CommandText = $"insert into {TableName} values (1, 'A');";
         input.CommandType = CommandTypes.ExecuteScalar;
         Assert.ThrowsExactly<SnowflakeDbException>(() => Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None));
     }
@@ -262,7 +263,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Insert_ExecuteScalar_InvalidStatement_ThrowErrorOnFailure_False()
     {
-        input.CommandText = "insert into TaskTestTable values (1, 'A');";
+        input.CommandText = $"insert into {TableName} values (1, 'A');";
         input.CommandType = CommandTypes.ExecuteScalar;
         options.ThrowErrorOnFailure = false;
         var result = Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
@@ -274,7 +275,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Select_ExecuteReader_TableExists()
     {
-        input.CommandText = "Select * from TaskTestTable;";
+        input.CommandText = $"Select * from {TableName};";
         input.CommandType = CommandTypes.ExecuteReader;
         var result = Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
         Assert.IsTrue(result.Success);
@@ -294,7 +295,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Select_ExecuteNonQuery_TableExists()
     {
-        input.CommandText = "Select * from TaskTestTable;";
+        input.CommandText = $"Select * from {TableName};";
         input.CommandType = CommandTypes.ExecuteNonQuery;
         var result = Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
         Assert.IsTrue(result.Success);
@@ -306,7 +307,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Select_ExecuteScalar_TableExists()
     {
-        input.CommandText = "Select * from TaskTestTable;";
+        input.CommandText = $"Select * from {TableName};";
         input.CommandType = CommandTypes.ExecuteScalar;
         var result = Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
         Assert.IsTrue(result.Success);
@@ -318,7 +319,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Update_ExecuteReader_InvalidStatement_ThrowErrorOnFailure_True()
     {
-        input.CommandText = "update TaskTestTable set age = 'B' where name = 10;";
+        input.CommandText = $"update {TableName} set age = 'B' where name = 10;";
         input.CommandType = CommandTypes.ExecuteReader;
         Assert.ThrowsExactly<SnowflakeDbException>(() => Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None));
     }
@@ -326,7 +327,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Update_ExecuteReader_InvalidStatement_ThrowErrorOnFailure_False()
     {
-        input.CommandText = "update TaskTestTable set age = 'B' where name = 10;";
+        input.CommandText = $"update {TableName} set age = 'B' where name = 10;";
         input.CommandType = CommandTypes.ExecuteReader;
         options.ThrowErrorOnFailure = false;
         var result = Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
@@ -338,7 +339,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Update_ExecuteNonQuery_InvalidStatement_ThrowErrorOnFailure_True()
     {
-        input.CommandText = "update TaskTestTable set age = 'B' where name = 10;";
+        input.CommandText = $"update {TableName} set age = 'B' where name = 10;";
         input.CommandType = CommandTypes.ExecuteNonQuery;
         Assert.ThrowsExactly<SnowflakeDbException>(() => Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None));
     }
@@ -346,7 +347,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Update_ExecuteNonQuery_InvalidStatement_ThrowErrorOnFailure_False()
     {
-        input.CommandText = "update TaskTestTable set age = 'B' where name = 10;";
+        input.CommandText = $"update {TableName} set age = 'B' where name = 10;";
         input.CommandType = CommandTypes.ExecuteNonQuery;
         options.ThrowErrorOnFailure = false;
         var result = Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
@@ -358,7 +359,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Update_ExecuteScalar_InvalidStatement_ThrowErrorOnFailure_True()
     {
-        input.CommandText = "update TaskTestTable set age = 'B' where name = 10;";
+        input.CommandText = $"update {TableName} set age = 'B' where name = 10;";
         input.CommandType = CommandTypes.ExecuteNonQuery;
         Assert.ThrowsExactly<SnowflakeDbException>(() => Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None));
     }
@@ -366,7 +367,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Update_ExecuteScalar_InvalidStatement_ThrowErrorOnFailure_False()
     {
-        input.CommandText = "update TaskTestTable set age = 'B' where name = 10;";
+        input.CommandText = $"update {TableName} set age = 'B' where name = 10;";
         input.CommandType = CommandTypes.ExecuteScalar;
         options.ThrowErrorOnFailure = false;
         var result = Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
@@ -378,14 +379,14 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Update_ExecuteReader_TableExists()
     {
-        input.CommandText = "update TaskTestTable set age = 21 where age = 20;";
+        input.CommandText = $"update {TableName} set age = 21 where age = 20;";
         input.CommandType = CommandTypes.ExecuteReader;
         var result = Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
         Assert.IsTrue(result.Success);
         Assert.IsTrue(result.RecordsAffected > 0);
 
         // restore
-        input.CommandText = "update TaskTestTable set age = 20 where age = 21;";
+        input.CommandText = $"update {TableName} set age = 20 where age = 21;";
         input.CommandType = CommandTypes.ExecuteNonQuery;
         Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
     }
@@ -393,14 +394,14 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Update_ExecuteNonQuery_TableExists()
     {
-        input.CommandText = "update TaskTestTable set age = 31 where age = 30;";
+        input.CommandText = $"update {TableName} set age = 31 where age = 30;";
         input.CommandType = CommandTypes.ExecuteNonQuery;
         var result = Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
         Assert.IsTrue(result.Success);
         Assert.IsTrue(result.RecordsAffected > 0);
 
         // restore
-        input.CommandText = "update TaskTestTable set age = 30 where age = 31;";
+        input.CommandText = $"update {TableName} set age = 30 where age = 31;";
         input.CommandType = CommandTypes.ExecuteNonQuery;
         Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
     }
@@ -408,7 +409,7 @@ public class UnitTests
     [TestMethod]
     public void ExecuteTest_Update_ExecuteScalar_TableExists()
     {
-        input.CommandText = "update TaskTestTable set age = 11 where age = 10;";
+        input.CommandText = $"update {TableName} set age = 11 where age = 10;";
         input.CommandType = CommandTypes.ExecuteScalar;
         var result = Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
         Assert.IsTrue(result.Success);
@@ -416,7 +417,7 @@ public class UnitTests
         Assert.IsTrue(result.RecordsAffected > 0);
 
         // restore
-        input.CommandText = "update TaskTestTable set age = 10 where age = 11;";
+        input.CommandText = $"update {TableName} set age = 10 where age = 11;";
         input.CommandType = CommandTypes.ExecuteNonQuery;
         Snowflake.ExecuteQuery(input, connection, options, CancellationToken.None);
     }
