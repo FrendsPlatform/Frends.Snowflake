@@ -1,8 +1,6 @@
 using System;
 using System.ComponentModel;
 using System.Data;
-using System.Data.Common;
-using System.IO;
 using System.Threading;
 using Frends.Snowflake.ExecuteQuery.Definitions;
 using Frends.Snowflake.ExecuteQuery.Helpers;
@@ -36,28 +34,7 @@ public static class Snowflake
             ValidationHandler.Run(input, connection);
 
             using IDbConnection conn = new SnowflakeDbConnection();
-            var csb = new DbConnectionStringBuilder
-            {
-                ConnectionString = connection.ConnectionString,
-            };
-
-            if (!string.IsNullOrWhiteSpace(connection.PrivateKeyFilePath))
-            {
-                if (csb.ContainsKey("private_key") || csb.ContainsKey("private_key_file"))
-                {
-                    throw new Exception(
-                        "ConnectionString already contains a private key. Use either ConnectionString OR PrivateKeyFilePath, not both.");
-                }
-
-                if (!File.Exists(connection.PrivateKeyFilePath))
-                    throw new FileNotFoundException($"Private key file not found: {connection.PrivateKeyFilePath}");
-
-                csb["private_key_file"] = connection.PrivateKeyFilePath.Replace('\\', '/');
-                if (!string.IsNullOrEmpty(connection.PrivateKeyPassphrase))
-                    csb["private_key_pwd"] = connection.PrivateKeyPassphrase;
-            }
-
-            conn.ConnectionString = csb.ConnectionString;
+            conn.ConnectionString = ConnectionStringBuilder.Build(connection);
             conn.Open();
             using IDbCommand cmd = conn.CreateCommand();
             cmd.CommandTimeout = options.TimeOut;

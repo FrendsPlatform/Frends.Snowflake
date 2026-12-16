@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using NUnit.Framework;
@@ -11,11 +11,11 @@ public class ErrorHandlerTest : TestBase
     private const string CustomErrorMessage = "CustomErrorMessage";
 
     [Test]
-    public void Should_Throw_Error_When_ThrowErrorOnFailure_Is_True()
+    public async Task Should_Throw_Error_When_ThrowErrorOnFailure_Is_True()
     {
         var options = DefaultOptions();
         options.ThrowErrorOnFailure = true;
-        var ex = Assert.ThrowsAsync<Exception>((Func<Task>)(() =>
+        var ex = await Assert.ThrowsAsync<Exception>((Func<Task>)(() =>
             Snowflake.BatchOperation(DefaultInput(), DefaultConnection(), options, CancellationToken.None)));
         Assert.That(ex, Is.Not.Null);
     }
@@ -32,12 +32,12 @@ public class ErrorHandlerTest : TestBase
     }
 
     [Test]
-    public void Should_Use_Custom_ErrorMessageOnFailure()
+    public async Task Should_Use_Custom_ErrorMessageOnFailure()
     {
         var options = DefaultOptions();
         options.ThrowErrorOnFailure = true;
         options.ErrorMessageOnFailure = CustomErrorMessage;
-        var ex = Assert.ThrowsAsync<Exception>((Func<Task>)(() =>
+        var ex = await Assert.ThrowsAsync<Exception>((Func<Task>)(() =>
             Snowflake.BatchOperation(DefaultInput(), DefaultConnection(), options, CancellationToken.None)));
         Assert.That(ex, Is.Not.Null);
         Assert.That(ex.Message, Contains.Substring(CustomErrorMessage));

@@ -11,6 +11,8 @@ namespace Frends.Snowflake.BatchOperation.Tests;
 
 public abstract class TestBase
 {
+    protected static readonly string TableName = $"BatchOperationTestTable_{Guid.NewGuid():N}";
+
     protected TestBase()
     {
         DotEnv.Load();
@@ -53,7 +55,7 @@ public abstract class TestBase
         conn.ConnectionString = connStringBuilder.ConnectionString;
         await conn.OpenAsync().ConfigureAwait(false);
         await using var cmd = conn.CreateCommand();
-        cmd.CommandText = "CREATE TABLE IF NOT EXISTS TaskTestTable (name VARCHAR,age NUMBER, doubleVal FLOAT);";
+        cmd.CommandText = $"CREATE TABLE IF NOT EXISTS {TableName} (name VARCHAR,age NUMBER, doubleVal FLOAT);";
         await cmd.ExecuteNonQueryAsync().ConfigureAwait(false);
     }
 
@@ -70,9 +72,9 @@ public abstract class TestBase
         conn.ConnectionString = connStringBuilder.ConnectionString;
         await conn.OpenAsync().ConfigureAwait(false);
         await using var cmd = conn.CreateCommand();
-        cmd.CommandText = "CREATE TABLE IF NOT EXISTS TaskTestTable (name VARCHAR,age NUMBER, doubleVal FLOAT);";
+        cmd.CommandText = $"CREATE TABLE IF NOT EXISTS {TableName} (name VARCHAR,age NUMBER, doubleVal FLOAT);";
         await cmd.ExecuteNonQueryAsync().ConfigureAwait(false);
-        cmd.CommandText = "TRUNCATE TABLE TaskTestTable";
+        cmd.CommandText = $"TRUNCATE TABLE {TableName}";
         await cmd.ExecuteNonQueryAsync().ConfigureAwait(false);
     }
 
@@ -89,7 +91,7 @@ public abstract class TestBase
         conn.ConnectionString = connStringBuilder.ConnectionString;
         await conn.OpenAsync().ConfigureAwait(false);
         await using var cmd = conn.CreateCommand();
-        cmd.CommandText = "DROP TABLE IF EXISTS TaskTestTable";
+        cmd.CommandText = $"DROP TABLE IF EXISTS {TableName}";
         await cmd.ExecuteNonQueryAsync().ConfigureAwait(false);
         File.Delete(PrivateKeyFilePath);
     }

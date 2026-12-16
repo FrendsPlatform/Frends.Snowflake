@@ -1,4 +1,4 @@
-﻿namespace Frends.Snowflake.BatchOperation.Definitions;
+namespace Frends.Snowflake.BatchOperation.Definitions;
 
 /// <summary>
 /// Result of the task.

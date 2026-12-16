@@ -2,12 +2,27 @@ using System.Data.Common;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
+using Frends.Snowflake.BatchOperation.Definitions;
 using NUnit.Framework;
 
 namespace Frends.Snowflake.BatchOperation.Tests;
 
 public class ConnectionTests : TestBase
 {
+    [TestCase(CertRevocationCheckModes.Native)]
+    [TestCase(CertRevocationCheckModes.Enabled)]
+    [TestCase(CertRevocationCheckModes.Advisory)]
+    [TestCase(CertRevocationCheckModes.Disabled)]
+    public async Task ShouldConnectWithEachCertRevocationCheckMode(CertRevocationCheckModes mode)
+    {
+        // Requires CRL endpoints reachable on port 80 for the modes that check revocation.
+        var conn = DefaultConnection();
+        conn.CertRevocationCheckMode = mode;
+
+        var result = await Snowflake.BatchOperation(DefaultInput(), conn, DefaultOptions(), CancellationToken.None);
+        Assert.That(result.Success, Is.True);
+    }
+
     [Test]
     public async Task ShouldFailWithInvalidConnectionString()
     {

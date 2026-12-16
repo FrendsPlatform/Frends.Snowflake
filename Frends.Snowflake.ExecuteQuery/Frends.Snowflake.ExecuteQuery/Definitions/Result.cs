@@ -1,4 +1,4 @@
-﻿namespace Frends.Snowflake.ExecuteQuery.Definitions;
+namespace Frends.Snowflake.ExecuteQuery.Definitions;
 
 /// <summary>
 /// Represents the result of a Task.

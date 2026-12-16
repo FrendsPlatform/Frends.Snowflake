@@ -1,0 +1,27 @@
+#USE THIS WORKFLOW ONLY WHEN YOU WANT TO RELEASE MANUALLY WITHOUT TESTS
+name: BatchOperation quick release
+permissions:
+  contents: write
+
+on:
+  workflow_dispatch:
+
+jobs:
+  main_release:
+    uses: FrendsPlatform/FrendsTasks/.github/workflows/official_task_pipeline.yml@main
+    with:
+      workflow_mode: release
+      os: all
+      dotnet_version: |
+        8.0.x
+        10.0.x
+      workdir: Frends.Snowflake.BatchOperation
+      env_var_name_1: CONNECTION_STRING
+      env_var_name_2: PRIVATE_KEY_BASE64
+      env_var_name_3: PRIVATE_KEY_PASSPHRASE
+    secrets:
+      badge_service_api_key: ${{ secrets.BADGE_SERVICE_API_KEY }}
+      target_feed_api_key: ${{ secrets.TASKS_FEED_API_KEY }}
+      env_var_value_1: ${{ secrets.SNOWFLAKE_CONNECTIONSTRING }}
+      env_var_value_2: ${{ secrets.SNOWFLAKE_PRIVATE_KEY_B64 }}
+      env_var_value_3: ${{ secrets.SNOWFLAKE_PRIVATEKEYPASSPHRASE }}
