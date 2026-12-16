@@ -1,6 +1,6 @@
 [
   {
-    "Task": "Frends.Snowflae.ExecuteQuery",
+    "Task": "Frends.Snowflake.ExecuteQuery",
     "Migrations": [
       {
         "Version": "4.0.0",
